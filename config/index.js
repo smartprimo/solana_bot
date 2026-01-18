@@ -8,7 +8,7 @@ const missingVars = requiredVars.filter((varName) => !process.env[varName]);
 
 if (missingVars.length > 0) {
   console.error(
-    `❌ Missing required environment variables: ${missingVars.join(", ")}`
+    `❌ Missing required environment variables: ${missingVars.join(", ")}`,
   );
   process.exit(1);
 }
@@ -35,25 +35,25 @@ export default {
     bronze: {
       name: "🥉 Bronze",
       duration: 4,
-      price: 1.85,
+      price: 1.65,
       description: "4 hours trending, Basic analytics",
     },
     silver: {
       name: "🥈 Silver",
       duration: 8,
-      price: 3.35,
+      price: 3.15,
       description: "8 hours trending, Twitter promotion",
     },
     gold: {
       name: "🥇 Gold",
       duration: 12,
-      price: 4.85,
+      price: 4.65,
       description: "12 hours trending, Multi-channel promotion",
     },
     platinum: {
       name: "💎 Platinum",
       duration: 24,
-      price: 6.45,
+      price: 6.25,
       description: "24 hours trending, VIP features",
     },
   },
