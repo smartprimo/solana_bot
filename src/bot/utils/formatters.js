@@ -46,9 +46,7 @@ export const Formatters = {
 💸 **Amount Due:** ${tier.price} SOL
 
 📤 **Send SOL to this address:**
-\`\`\`
-${walletAddress}
-\`\`\`
+\`${walletAddress}\`
 
 ⚠️ **Important Instructions:**
 1. Send **exactly ${tier.price} SOL**
