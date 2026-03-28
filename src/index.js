@@ -20,7 +20,7 @@ import { Keyboards } from "./bot/utils/keyboards.js";
 
 console.log(`🤖 ${config.app.name} v${config.app.version}`);
 console.log(
-  `👑 Admin: @${config.telegram.adminUsername} (${config.telegram.adminId})`
+  `👑 Admin: @${config.telegram.adminUsername} (${config.telegram.adminId})`,
 );
 
 // Initialize bot
@@ -39,7 +39,7 @@ const adminCommands = new AdminCommands(
   bot,
   userSessions,
   boostedTokens,
-  adminNotifier
+  adminNotifier,
 );
 
 // Helper function to get or create user session
@@ -103,7 +103,7 @@ bot.onText(/\/start/, async (msg) => {
   // Use simple notification
   try {
     await adminNotifier.sendSimpleNotification(
-      `New user started:\n📛 @${username || "no-username"}\n🆔 ${userId}`
+      `New user started:\n📛 @${username || "no-username"}\n🆔 ${userId}`,
     );
   } catch (error) {
     console.log(`⚠️ Could not notify admin: ${error.message}`);
@@ -205,7 +205,7 @@ bot.onText(/\/status/, (msg) => {
   const userId = msg.from.id;
 
   const userBoosts = Array.from(boostedTokens.values()).filter(
-    (boost) => boost.userId === userId
+    (boost) => boost.userId === userId,
   );
 
   if (userBoosts.length === 0) {
@@ -233,7 +233,7 @@ bot.onText(/\/status/, (msg) => {
   const expiredBoosts = userBoosts.filter((b) => b.status === "expired");
   const totalSpent = userBoosts.reduce(
     (sum, boost) => sum + boost.tier.price,
-    0
+    0,
   );
 
   let statusMessage = `
@@ -252,7 +252,7 @@ bot.onText(/\/status/, (msg) => {
       const timeLeft = Math.max(0, boost.expiresAt - Date.now());
       const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
       const minutesLeft = Math.floor(
-        (timeLeft % (1000 * 60 * 60)) / (1000 * 60)
+        (timeLeft % (1000 * 60 * 60)) / (1000 * 60),
       );
 
       statusMessage += `
@@ -314,12 +314,12 @@ bot.onText(/\/testadmin/, async (msg) => {
     await adminNotifier.sendSimpleNotification(
       `User tried /testadmin\n👤 User: @${
         msg.from.username || "no-username"
-      }\n🆔 ID: ${userId}`
+      }\n🆔 ID: ${userId}`,
     );
 
     bot.sendMessage(
       chatId,
-      "❌ This command is for admin only. Your attempt has been logged."
+      "❌ This command is for admin only. Your attempt has been logged.",
     );
     return;
   }
@@ -333,18 +333,18 @@ bot.onText(/\/testadmin/, async (msg) => {
   // Send test notification
   bot.sendMessage(
     chatId,
-    `🔍 Testing admin notifications...\n\nSending to: ${config.telegram.adminId}`
+    `🔍 Testing admin notifications...\n\nSending to: ${config.telegram.adminId}`,
   );
 
   try {
     console.log(
-      `\n🚀 SENDING TEST NOTIFICATION TO ADMIN ${config.telegram.adminId}`
+      `\n🚀 SENDING TEST NOTIFICATION TO ADMIN ${config.telegram.adminId}`,
     );
 
     await adminNotifier.sendPaymentRequest(
       testUser,
       testTokenCA,
-      config.tiers.bronze
+      config.tiers.bronze,
     );
 
     bot.sendMessage(
@@ -352,13 +352,13 @@ bot.onText(/\/testadmin/, async (msg) => {
       `✅ Test notification sent!\n\nYou should receive a Telegram message with:\n\n👤 User: @${testUser.username}\n🎯 Token CA: ${testTokenCA}\n💰 Amount: ${config.tiers.bronze.price} SOL\n\nCheck your Telegram messages NOW!`,
       {
         parse_mode: "Markdown",
-      }
+      },
     );
   } catch (error) {
     console.error(`❌ Test failed:`, error);
     bot.sendMessage(
       chatId,
-      `❌ Test failed: ${error.message}\n\nCheck console for details.`
+      `❌ Test failed: ${error.message}\n\nCheck console for details.`,
     );
   }
 });
@@ -389,7 +389,7 @@ bot.on("message", async (msg) => {
       // Show loading
       const loadingMsg = await bot.sendMessage(
         chatId,
-        "🔍 Verifying token on DexScreener..."
+        "🔍 Verifying token on DexScreener...",
       );
 
       // Get token info - WILL WORK FOR ALL TOKENS
@@ -445,7 +445,7 @@ bot.on("message", async (msg) => {
       await adminNotifier.sendTokenSubmission(
         msg.from,
         text.trim(),
-        basicTokenInfo
+        basicTokenInfo,
       );
 
       bot.sendMessage(
@@ -454,7 +454,7 @@ bot.on("message", async (msg) => {
           .trim()
           .substring(
             0,
-            20
+            20,
           )}...\`\n\n💎 *You can still proceed with boosting.*\n👇 *Click 'Select Tier & Continue'*`,
         {
           parse_mode: "Markdown",
@@ -468,7 +468,7 @@ bot.on("message", async (msg) => {
               ],
             ],
           },
-        }
+        },
       );
     }
     return;
@@ -484,16 +484,16 @@ bot.on("message", async (msg) => {
         username || "no-username"
       } (ID: ${userId})\n🎯 Token: ${
         session.tokenCA
-      }\n🔗 TX: ${transactionHash.substring(0, 20)}...`
+      }\n🔗 TX: ${transactionHash.substring(0, 20)}...`,
     );
 
     bot.sendMessage(
       chatId,
       `✅ Transaction hash received!\n\n🔗 *TX Submitted:* \`${transactionHash.substring(
         0,
-        20
+        20,
       )}...\`\n\nOur team will verify your payment manually and activate your boost soon.\n\n📞 Contact @Soltrending_service for updates.`,
-      { parse_mode: "Markdown" }
+      { parse_mode: "Markdown" },
     );
 
     session.step = "waiting_manual_verification";
@@ -504,7 +504,7 @@ bot.on("message", async (msg) => {
     // User sent random message
     bot.sendMessage(
       chatId,
-      "🤔 I didn't understand that.\n\nClick '🚀 Start Boosting' or use /help for instructions."
+      "🤔 I didn't understand that.\n\nClick '🚀 Start Boosting' or use /help for instructions.",
     );
   }
 });
@@ -530,7 +530,7 @@ bot.on("callback_query", async (callbackQuery) => {
         "📥 *Please send your token's contract address (CA):*\n\nExample: `7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU`\n\nYou can find it on:\n• Solscan.io\n• DexScreener.com\n• Birdeye.so",
         {
           parse_mode: "Markdown",
-        }
+        },
       );
       bot.answerCallbackQuery(callbackQuery.id, {
         text: "Waiting for token address...",
@@ -577,7 +577,7 @@ ${tier.name}
     // Handle check status
     if (data === "check_status") {
       const userBoosts = Array.from(boostedTokens.values()).filter(
-        (boost) => boost.userId === userId && boost.status === "active"
+        (boost) => boost.userId === userId && boost.status === "active",
       );
 
       if (userBoosts.length === 0) {
@@ -587,7 +587,7 @@ ${tier.name}
         });
         bot.sendMessage(
           chatId,
-          "You have no active boosts. Click '🚀 Start Boosting' to begin!"
+          "You have no active boosts. Click '🚀 Start Boosting' to begin!",
         );
       } else {
         let statusMessage = `📊 *YOUR ACTIVE BOOSTS*\n\n`;
@@ -595,14 +595,14 @@ ${tier.name}
           const timeLeft = Math.max(0, boost.expiresAt - Date.now());
           const hoursLeft = Math.floor(timeLeft / (1000 * 60 * 60));
           const minutesLeft = Math.floor(
-            (timeLeft % (1000 * 60 * 60)) / (1000 * 60)
+            (timeLeft % (1000 * 60 * 60)) / (1000 * 60),
           );
 
           statusMessage += `${index + 1}. *${boost.tokenInfo.symbol}*\n`;
           statusMessage += `   • Tier: ${boost.tier.name}\n`;
           statusMessage += `   • Time Left: ${hoursLeft}h ${minutesLeft}m\n`;
           statusMessage += `   • Started: ${new Date(
-            boost.startedAt
+            boost.startedAt,
           ).toLocaleTimeString()}\n\n`;
         });
 
@@ -670,7 +670,7 @@ ${tier.name}
         "🔄 *Send new token contract address:*\n\nExample: `7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU`",
         {
           parse_mode: "Markdown",
-        }
+        },
       );
       bot.answerCallbackQuery(callbackQuery.id);
       return;
@@ -699,13 +699,13 @@ ${tier.name}
       session.step = "awaiting_payment";
 
       console.log(
-        `💰 User ${userId} selected ${tier.name} for token: ${session.tokenCA}`
+        `💰 User ${userId} selected ${tier.name} for token: ${session.tokenCA}`,
       );
 
       // Show payment instructions
       const paymentMessage = Formatters.formatPaymentInstructions(
         config.solana.walletAddress,
-        tier
+        tier,
       );
 
       bot.editMessageText(paymentMessage, {
@@ -721,7 +721,7 @@ ${tier.name}
       await adminNotifier.sendPaymentRequest(
         { id: userId, username: username || "no-username" },
         session.tokenCA,
-        tier
+        tier,
       );
 
       return;
@@ -742,7 +742,7 @@ ${tier.name}
 
       const progressMsg = await bot.sendMessage(
         chatId,
-        Formatters.formatPaymentCheckProgress(0, maxChecks)
+        Formatters.formatPaymentCheckProgress(0, maxChecks),
       );
 
       // Check payment
@@ -756,13 +756,13 @@ ${tier.name}
             chat_id: chatId,
             message_id: progressMsg.message_id,
             parse_mode: "Markdown",
-          }
+          },
         );
 
         // Check payment
         const result = await paymentService.verifyPayment(
           userId,
-          session.selectedTier.price
+          session.selectedTier.price,
         );
 
         if (result.verified) {
@@ -793,7 +793,7 @@ ${tier.name}
           const successMessage = Formatters.formatPaymentVerified(
             session.selectedTier,
             result.transactionHash,
-            result.amount
+            result.amount,
           );
 
           bot.editMessageText(successMessage, {
@@ -850,14 +850,14 @@ ${tier.name}
             { id: userId, username: username || "no-username" },
             session.tokenCA,
             session.selectedTier,
-            result.transactionHash
+            result.transactionHash,
           );
 
           await adminNotifier.sendBoostActivated(
             { id: userId, username: username || "no-username" },
             session.tokenCA,
             session.selectedTier,
-            session.selectedTier.duration
+            session.selectedTier.duration,
           );
         } else if (checkCount >= maxChecks) {
           clearInterval(checkInterval);
@@ -921,7 +921,7 @@ We couldn't find your payment of *${session.selectedTier.price} SOL*.
       // Show payment instructions again
       const paymentMessage = Formatters.formatPaymentInstructions(
         config.solana.walletAddress,
-        session.selectedTier
+        session.selectedTier,
       );
 
       bot.editMessageText(paymentMessage, {
@@ -944,7 +944,7 @@ We couldn't find your payment of *${session.selectedTier.price} SOL*.
           chat_id: chatId,
           message_id: msg.message_id,
           parse_mode: "Markdown",
-        }
+        },
       );
 
       bot.answerCallbackQuery(callbackQuery.id, {
@@ -1010,7 +1010,7 @@ We couldn't find your payment of *${session.selectedTier.price} SOL*.
       bot.answerCallbackQuery(callbackQuery.id, {
         text: `✅ Wallet address copied!\n\n${walletAddress.substring(
           0,
-          10
+          10,
         )}...`,
         show_alert: true,
       });
@@ -1041,7 +1041,7 @@ bot
   .then((botInfo) => {
     console.log(`🤖 Bot username: @${botInfo.username}`);
     console.log(
-      `👑 Admin notifications will go to: ${config.telegram.adminId}`
+      `👑 Admin notifications will go to: ${config.telegram.adminId}`,
     );
     console.log("📡 Waiting for messages...");
     console.log("💡 Send /testadmin to test admin notifications");
@@ -1049,3 +1049,19 @@ bot
   .catch((error) => {
     console.error("❌ Failed to get bot info:", error);
   });
+
+// ==================== RENDER PORT FIX ====================
+
+// Small HTTP server so Render detects an open port
+import express from "express";
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.send("🤖 Solana Trending Bot is running");
+});
+
+app.listen(PORT, () => {
+  console.log(`🌐 Web server running on port ${PORT}`);
+});
