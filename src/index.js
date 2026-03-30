@@ -1065,3 +1065,19 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
   console.log(`🌐 Web server running on port ${PORT}`);
 });
+
+import axios from "axios";
+
+const SERVICE_URL = process.env.RENDER_EXTERNAL_URL;
+
+setInterval(
+  async () => {
+    try {
+      await axios.get(SERVICE_URL);
+      console.log("🔄 Self-ping successful");
+    } catch (error) {
+      console.log("⚠️ Self-ping failed:", error.message);
+    }
+  },
+  10 * 60 * 1000,
+); // every 10 minutes
